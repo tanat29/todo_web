@@ -1,0 +1,58 @@
+<!-- app/views/todos/index.html.erb -->
+
+<div class="max-w-2xl mx-auto mt-10">
+
+  <h1 class="text-4xl font-bold mb-6">
+    Todo List
+  </h1>
+
+  <%= form_with model: @todo do |f| %>
+    <div class="flex gap-2 mb-6">
+      <%= f.text_field :title,
+        placeholder: "Add todo...",
+        class: "border p-3 rounded w-full" %>
+
+      <%= f.submit "Add",
+        class: "bg-blue-500 text-white px-5 rounded" %>
+    </div>
+  <% end %>
+
+  <div class="space-y-3">
+    <% @todos.each do |todo| %>
+
+      <div class="border p-4 rounded flex justify-between items-center">
+
+        <div>
+          <% if todo.completed %>
+            <p class="line-through text-gray-400">
+              <%= todo.title %>
+            </p>
+          <% else %>
+            <p class="font-semibold">
+              <%= todo.title %>
+            </p>
+          <% end %>
+        </div>
+
+        <div class="flex gap-2">
+
+          <%= link_to "Edit",
+            edit_todo_path(todo),
+            class: "bg-yellow-400 px-3 py-1 rounded" %>
+
+          <%= button_to "Delete",
+            todo_path(todo),
+            method: :delete,
+            data: {
+              turbo_confirm: "คุณแน่ใจหรือไม่ว่าต้องการลบ?"
+            },
+            class: "bg-red-500 text-white px-3 py-1 rounded" %>
+
+        </div>
+
+      </div>
+
+    <% end %>
+  </div>
+
+</div>
